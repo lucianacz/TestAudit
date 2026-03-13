@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wonder Valley — Full E-Commerce Audit | FAV Solution</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* FAV Solution brand palette */
+      --fav-navy:   #1E3148;
+      --fav-pink:   #D4136A;
+      --fav-cream:  #EEEDE9;
+      --fav-white:  #FFFFFF;
+      --fav-mid:    #5A6677;
+      --fav-light:  #9AAABB;
+      --fav-border: #DDD9D2;
+      --fav-dark:   #0C1B2B;
+
+      /* priority colours */
+      --p1: #C0392B; --p1-bg: #FEF0EE; --p1-bdr: #F0B8B2;
+      --p2: #BF5100; --p2-bg: #FEF5EE; --p2-bdr: #F5C89A;
+      --p3: #9A7800; --p3-bg: #FEFBEE; --p3-bdr: #EDD98A;
+      --p4: #1A7A46; --p4-bg: #EEF9F3; --p4-bdr: #9ADCBA;
+      --info:#1A5FA8; --info-bg:#EEF5FE; --info-bdr:#9AC0F0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--fav-cream);
+      color: var(--fav-navy);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* ── COVER ─────────────────────────────────────── */
+    .cover {
+      background: var(--fav-navy);
+      color: #fff;
+      padding: 64px 56px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: var(--fav-pink);
+      opacity: 0.12;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -120px; left: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: var(--fav-pink);
+      opacity: 0.07;
+    }
+    .cover-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+
+    /* FAV logo */
+    .fav-logo {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 0;
+      margin-bottom: 44px;
+    }
+    .fav-logo-text {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      color: #fff;
+    }
+    .fav-logo-text span { font-weight: 300; }
+    .fav-logo-dot {
+      width: 8px; height: 8px;
+      background: var(--fav-pink);
+      border-radius: 1px;
+      margin-left: 2px;
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
+
+    .cover-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 14px;
+    }
+    .cover h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .cover h1 .accent { color: var(--fav-pink); }
+    .cover-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.65);
+      max-width: 580px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+    .cover-meta {
+      display: flex; gap: 36px; flex-wrap: wrap;
+    }
+    .cover-meta-item { font-size: 12px; }
+    .cover-meta-item .label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 4px;
+    }
+    .cover-meta-item .value { color: #fff; font-weight: 600; }
+    .cover-meta-item .value a { color: var(--fav-pink); text-decoration: none; }
+
+    /* ── SCORE STRIP ───────────────────────────────── */
+    .score-strip {
+      background: var(--fav-white);
+      border-bottom: 2px solid var(--fav-border);
+    }
+    .score-strip-inner {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      border-left: 1px solid var(--fav-border);
+    }
+    .score-cell {
+      padding: 22px 16px;
+      text-align: center;
+      border-right: 1px solid var(--fav-border);
+      border-bottom: 3px solid transparent;
+    }
+    .score-cell.p1 { border-bottom-color: var(--p1); }
+    .score-cell.p2 { border-bottom-color: var(--p2); }
+    .score-cell.p3 { border-bottom-color: var(--p3); }
+    .score-cell.p4 { border-bottom-color: var(--p4); }
+    .score-cell.total { border-bottom-color: var(--fav-pink); }
+    .score-num {
+      font-size: 2.2rem; font-weight: 800; line-height: 1;
+      margin-bottom: 4px;
+    }
+    .score-cell.p1 .score-num { color: var(--p1); }
+    .score-cell.p2 .score-num { color: var(--p2); }
+    .score-cell.p3 .score-num { color: var(--p3); }
+    .score-cell.p4 .score-num { color: var(--p4); }
+    .score-cell.total .score-num { color: var(--fav-pink); }
+    .score-lbl {
+      font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--fav-light);
+    }
+
+    /* ── NAV TABS ──────────────────────────────────── */
+    .tab-nav {
+      background: var(--fav-white);
+      border-bottom: 1px solid var(--fav-border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .tab-nav-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; overflow-x: auto; gap: 0;
+    }
+    .tab-nav a {
+      padding: 14px 20px;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      text-decoration: none;
+      color: var(--fav-mid);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-nav a:hover { color: var(--fav-navy); border-bottom-color: var(--fav-navy); }
+
+    /* ── MAIN ──────────────────────────────────────── */
+    main { max-width: 960px; margin: 0 auto; padding: 48px 40px 80px; }
+
+    /* ── CHAPTER HEADER ────────────────────────────── */
+    .chapter {
+      margin-bottom: 56px;
+    }
+    .chapter-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px; padding-bottom: 16px;
+      border-bottom: 2px solid var(--fav-border);
+    }
+    .chapter-icon {
+      width: 40px; height: 40px;
+      background: var(--fav-navy);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .chapter-title {
+      font-size: 1.35rem; font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .chapter-sub {
+      font-size: 13px; color: var(--fav-mid);
+      margin-top: 2px;
+    }
+    .chapter-count {
+      margin-left: auto;
+      background: var(--fav-cream);
+      border: 1px solid var(--fav-border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--fav-mid);
+    }
+
+    /* ── SECTION INTRO ─────────────────────────────── */
+    .intro-box {
+      background: var(--fav-white);
+      border: 1px solid var(--fav-border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      color: var(--fav-mid);
+      line-height: 1.7;
+    }
+    .intro-box strong { color: var(--fav-navy); }
+
+    /* ── PRIORITY SECTION ──────────────────────────── */
+    .priority-block { margin-bottom: 40px; }
+    .priority-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .priority-label::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+    }
+    .priority-label.p1 { background: var(--p1-bg); color: var(--p1); border: 1px solid var(--p1-bdr); }
+    .priority-label.p1::before { background: var(--p1); }
+    .priority-label.p2 { background: var(--p2-bg); color: var(--p2); border: 1px solid var(--p2-bdr); }
+    .priority-label.p2::before { background: var(--p2); }
+    .priority-label.p3 { background: var(--p3-bg); color: var(--p3); border: 1px solid var(--p3-bdr); }
+    .priority-label.p3::before { background: var(--p3); }
+    .priority-label.p4 { background: var(--p4-bg); color: var(--p4); border: 1px solid var(--p4-bdr); }
+    .priority-label.p4::before { background: var(--p4); }
+
+    /* ── ISSUE CARD ────────────────────────────────── */
+    .issue {
+      background: var(--fav-white);
+      border: 1px solid var(--fav-border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .issue.p1 { border-left: 4px solid var(--p1); }
+    .issue.p2 { border-left: 4px solid var(--p2); }
+    .issue.p3 { border-left: 4px solid var(--p3); }
+    .issue.p4 { border-left: 4px solid var(--p4); }
+    .issue-head {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 16px 20px 12px;
+    }
+    .issue-icon { font-size: 1.15rem; margin-top: 2px; flex-shrink: 0; }
+    .issue-title { font-weight: 700; font-size: 0.95rem; flex: 1; }
+    .issue-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .tag {
+      font-size: 10px; letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 10px;
+      background: var(--fav-cream); color: var(--fav-mid);
+      border: 1px solid var(--fav-border);
+      font-weight: 600;
+    }
+    .tag.wcag { background: #f0f4ff; color: #2255cc; border-color: #c0ccf0; }
+    .tag.page { background: #f5f0ff; color: #6622cc; border-color: #d0bbf5; }
+    .issue-body {
+      padding: 0 20px 18px 52px;
+      font-size: 13.5px; color: var(--fav-mid); line-height: 1.65;
+    }
+    .issue-body p { margin-bottom: 10px; }
+    .issue-body p:last-child { margin-bottom: 0; }
+    .issue-body strong { color: var(--fav-navy); }
+    .rec {
+      background: #f0f4f8;
+      border-left: 3px solid var(--fav-navy);
+      border-radius: 0 6px 6px 0;
+      padding: 11px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .rec-lbl {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--fav-navy);
+      margin-bottom: 4px;
+    }
+    code {
+      background: #e8ecf0; padding: 2px 6px; border-radius: 3px;
+      font-size: 12px; color: #b0220a; font-family: 'Courier New', monospace;
+    }
+
+    /* ── DIVIDER ───────────────────────────────────── */
+    hr {
+      border: none; border-top: 1px solid var(--fav-border);
+      margin: 52px 0;
+    }
+
+    /* ── TECH STACK GRID ───────────────────────────── */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .tech-card {
+      background: var(--fav-white);
+      border: 1px solid var(--fav-border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .tech-card-cat {
+      font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--fav-pink); font-weight: 700; margin-bottom: 6px;
+    }
+    .tech-card-name {
+      font-size: 15px; font-weight: 700; color: var(--fav-navy);
+      margin-bottom: 4px;
+    }
+    .tech-card-desc {
+      font-size: 12px; color: var(--fav-mid); line-height: 1.5;
+    }
+    .tech-status {
+      display: inline-block;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+      padding: 2px 8px; border-radius: 10px; margin-top: 6px;
+    }
+    .tech-status.ok { background: var(--p4-bg); color: var(--p4); border: 1px solid var(--p4-bdr); }
+    .tech-status.warn { background: var(--p3-bg); color: var(--p3); border: 1px solid var(--p3-bdr); }
+    .tech-status.risk { background: var(--p1-bg); color: var(--p1); border: 1px solid var(--p1-bdr); }
+
+    /* ── CODE REVIEW TABLE ─────────────────────────── */
+    .code-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 13.5px; background: var(--fav-white);
+      border: 1px solid var(--fav-border); border-radius: 10px;
+      overflow: hidden;
+    }
+    .code-table th {
+      background: var(--fav-navy); color: #fff;
+      padding: 11px 16px; text-align: left;
+      font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .code-table td {
+      padding: 12px 16px; border-bottom: 1px solid var(--fav-border);
+      vertical-align: top; color: var(--fav-mid);
+    }
+    .code-table tr:last-child td { border-bottom: none; }
+    .code-table tr:hover td { background: var(--fav-cream); }
+    .code-table td strong { color: var(--fav-navy); }
+    .sev {
+      display: inline-block; padding: 2px 9px; border-radius: 10px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .sev.high { background: var(--p1-bg); color: var(--p1); border: 1px solid var(--p1-bdr); }
+    .sev.med  { background: var(--p3-bg); color: var(--p3); border: 1px solid var(--p3-bdr); }
+    .sev.low  { background: var(--p4-bg); color: var(--p4); border: 1px solid var(--p4-bdr); }
+
+    /* ── DATA HIGHLIGHT CARDS ──────────────────────── */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px; margin-bottom: 28px;
+    }
+    .data-card {
+      background: var(--fav-white);
+      border: 1px solid var(--fav-border);
+      border-radius: 10px;
+      padding: 18px 18px 14px;
+      position: relative; overflow: hidden;
+    }
+    .data-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .data-card.pink::after { background: var(--fav-pink); }
+    .data-card.navy::after { background: var(--fav-navy); }
+    .data-card.warn::after { background: var(--p2); }
+    .data-card.ok::after   { background: var(--p4); }
+    .data-val {
+      font-size: 2rem; font-weight: 800; line-height: 1;
+      color: var(--fav-navy); margin-bottom: 6px;
+    }
+    .data-card.pink .data-val { color: var(--fav-pink); }
+    .data-card.warn .data-val { color: var(--p2); }
+    .data-card.ok .data-val   { color: var(--p4); }
+    .data-label { font-size: 11px; color: var(--fav-mid); line-height: 1.4; }
+
+    /* ── MASTER TABLE ──────────────────────────────── */
+    .master-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 13px; background: var(--fav-white);
+      border: 1px solid var(--fav-border); border-radius: 10px;
+      overflow: hidden;
+    }
+    .master-table th {
+      background: var(--fav-navy); color: #fff;
+      padding: 11px 14px; text-align: left;
+      font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .master-table td {
+      padding: 10px 14px; border-bottom: 1px solid var(--fav-border);
+      vertical-align: middle; color: var(--fav-mid);
+    }
+    .master-table tr:last-child td { border-bottom: none; }
+    .master-table tr:hover td { background: var(--fav-cream); }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .dot.p1 { background: var(--p1); }
+    .dot.p2 { background: var(--p2); }
+    .dot.p3 { background: var(--p3); }
+    .dot.p4 { background: var(--p4); }
+
+    /* ── INFO CALLOUT ──────────────────────────────── */
+    .callout {
+      border-radius: 8px; padding: 14px 18px; margin: 16px 0;
+      font-size: 13.5px; line-height: 1.6;
+    }
+    .callout.info { background: var(--info-bg); border-left: 3px solid var(--info); color: #1a3a6a; }
+    .callout.warn { background: var(--p3-bg); border-left: 3px solid var(--p3); color: #5a3a00; }
+    .callout.good { background: var(--p4-bg); border-left: 3px solid var(--p4); color: #0a3a20; }
+
+    /* ── FOOTER ────────────────────────────────────── */
+    footer {
+      background: var(--fav-navy);
+      padding: 32px 40px;
+    }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    footer .fav-logo-text { font-size: 18px; }
+    .footer-info {
+      font-size: 12px; color: rgba(255,255,255,0.45);
+      text-align: right;
+    }
+    .footer-info a { color: var(--fav-pink); text-decoration: none; }
+
+    @media (max-width: 680px) {
+      .cover { padding: 40px 24px 36px; }
+      main { padding: 36px 20px 60px; }
+      .score-strip-inner { grid-template-columns: repeat(3, 1fr); }
+      .cover-meta { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     COVER
+════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="fav-logo">
+      <span class="fav-logo-text">FAV<span>SOLUTION</span></span>
+      <div class="fav-logo-dot"></div>
+    </div>
+    <p class="cover-label">E-Commerce Audit Report</p>
+    <h1>Wonder Valley<br><span class="accent">Full-Store Review</span></h1>
+    <p class="cover-sub">A comprehensive UX/UI, accessibility, code quality, and tech-stack audit of <a href="https://welcometowondervalley.com" style="color:#fff;text-decoration:underline;">welcometowondervalley.com</a> — covering the homepage, collections, product detail pages, and cart experience.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><span class="label">Client</span><span class="value">Wonder Valley</span></div>
+      <div class="cover-meta-item"><span class="label">Platform</span><span class="value">Shopify (Custom Theme)</span></div>
+      <div class="cover-meta-item"><span class="label">Date</span><span class="value">March 13, 2026</span></div>
+      <div class="cover-meta-item"><span class="label">Prepared by</span><span class="value"><a href="https://favsolution.com">FAV Solution</a></span></div>
+      <div class="cover-meta-item"><span class="label">Total Issues</span><span class="value" style="color:var(--fav-pink)">32</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCORE STRIP ── -->
+<div class="score-strip">
+  <div class="score-strip-inner">
+    <div class="score-cell total">
+      <div class="score-num">32</div>
+      <div class="score-lbl">Total Issues</div>
+    </div>
+    <div class="score-cell p1">
+      <div class="score-num">7</div>
+      <div class="score-lbl">P1 Critical</div>
+    </div>
+    <div class="score-cell p2">
+      <div class="score-num">9</div>
+      <div class="score-lbl">P2 High</div>
+    </div>
+    <div class="score-cell p3">
+      <div class="score-num">10</div>
+      <div class="score-lbl">P3 Medium</div>
+    </div>
+    <div class="score-cell p4">
+      <div class="score-num">6</div>
+      <div class="score-lbl">P4 Low</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TAB NAV ── -->
+<nav class="tab-nav">
+  <div class="tab-nav-inner">
+    <a href="#data">Key Data</a>
+    <a href="#techstack">Tech Stack</a>
+    <a href="#codereview">Code Review</a>
+    <a href="#homepage">Homepage</a>
+    <a href="#collections">Collections</a>
+    <a href="#pdp">Product Pages</a>
+    <a href="#cart">Cart</a>
+    <a href="#summary">All Issues</a>
+    <a href="#visuals">🖼️ Visuals</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ════════════════════════════════════════════════
+     SECTION 1: KEY DATA
+════════════════════════════════════════════════ -->
+<div class="chapter" id="data">
+  <div class="chapter-header">
+    <div class="chapter-icon">📊</div>
+    <div>
+      <div class="chapter-title">Key Data &amp; Context</div>
+      <div class="chapter-sub">High-level signals that inform the audit findings</div>
+    </div>
+  </div>
+
+  <div class="data-grid">
+    <div class="data-card pink">
+      <div class="data-val">54</div>
+      <div class="data-label">Total images on homepage</div>
+    </div>
+    <div class="data-card warn">
+      <div class="data-val">43%</div>
+      <div class="data-label">Images missing alt text (23 of 54)</div>
+    </div>
+    <div class="data-card warn">
+      <div class="data-val">28</div>
+      <div class="data-label">Font files loaded (14 weights × 2 formats)</div>
+    </div>
+    <div class="data-card warn">
+      <div class="data-val">7+</div>
+      <div class="data-label">Third-party scripts in &lt;head&gt;</div>
+    </div>
+    <div class="data-card navy">
+      <div class="data-val">46</div>
+      <div class="data-label">Interactive elements on homepage</div>
+    </div>
+    <div class="data-card ok">
+      <div class="data-val">0</div>
+      <div class="data-label">Skip-nav links found (should be ≥1)</div>
+    </div>
+    <div class="data-card warn">
+      <div class="data-val">0</div>
+      <div class="data-label">H1 headings on the homepage</div>
+    </div>
+    <div class="data-card ok">
+      <div class="data-val">5</div>
+      <div class="data-label">External links opening in new tab without warning</div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <strong>Platform:</strong> The site runs on a <strong>fully custom Shopify theme</strong> (not a marketplace theme), built with <strong>Tailwind CSS + Alpine.js</strong>. The store has Shopify's cart replaced by Rebuy SmartCart, uses Okendo for reviews, and relies on Klaviyo for all email/SMS flows. It is a Shopify Standard store (not Shopify Plus), which limits some checkout customisation options. The tech stack is modern and well-chosen — the main risks are performance overhead from third-party scripts and several accessibility gaps that are straightforward to remediate.
+  </div>
+</div>
+
+<hr>
+
+<!-- ════════════════════════════════════════════════
+     SECTION 2: TECH STACK
+════════════════════════════════════════════════ -->
+<div class="chapter" id="techstack">
+  <div class="chapter-header">
+    <div class="chapter-icon">⚙️</div>
+    <div>
+      <div class="chapter-title">Tech Stack Review</div>
+      <div class="chapter-sub">Platform, frameworks, and third-party integrations</div>
+    </div>
+  </div>
+
+  <div class="intro-box">
+    The stack is coherent and modern. <strong>Tailwind + Alpine.js</strong> is an excellent choice for Shopify themes — it keeps bundle sizes manageable and avoids heavy framework overhead. The main concerns are the <strong>quantity of third-party scripts</strong> loaded synchronously and the <strong>excessive font file count</strong>. Specific risks are flagged below.
+  </div>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="tech-card-cat">Platform</div>
+      <div class="tech-card-name">Shopify</div>
+      <div class="tech-card-desc">Custom Liquid theme. Not a Plus store — checkout pages are default Shopify.</div>
+      <span class="tech-status ok">Stable</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">CSS Framework</div>
+      <div class="tech-card-name">Tailwind CSS</div>
+      <div class="tech-card-desc">Compiled into base.css. Utility-first approach. Verify CSS is purged in prod builds.</div>
+      <span class="tech-status warn">Check Purge</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">JS Framework</div>
+      <div class="tech-card-name">Alpine.js</div>
+      <div class="tech-card-desc">Used for product forms, cart, menus, and interactive components throughout.</div>
+      <span class="tech-status ok">Good Choice</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Cart</div>
+      <div class="tech-card-name">Rebuy SmartCart</div>
+      <div class="tech-card-desc">Native cart.liquid redirects via JS. Cart is fully JS-dependent — no fallback.</div>
+      <span class="tech-status warn">JS-Only Risk</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Reviews</div>
+      <div class="tech-card-name">Okendo</div>
+      <div class="tech-card-desc">Review ratings surfaced in structured data and PDP. Star ratings visible on PDP.</div>
+      <span class="tech-status ok">Integrated</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Email / SMS</div>
+      <div class="tech-card-name">Klaviyo</div>
+      <div class="tech-card-desc">Popup modal + footer form feed into Klaviyo. BIS (back-in-stock) flows active.</div>
+      <span class="tech-status ok">Active</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Analytics</div>
+      <div class="tech-card-name">GA4 + Google Ads</div>
+      <div class="tech-card-desc">view_item and purchase events tracked. Ads conversion ID AW-629262788 hardcoded.</div>
+      <span class="tech-status warn">Hardcoded ID</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Heatmaps</div>
+      <div class="tech-card-name">Hotjar</div>
+      <div class="tech-card-desc">Session recording and heatmaps active. No visible consent banner observed.</div>
+      <span class="tech-status warn">Consent Gap</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Attribution</div>
+      <div class="tech-card-name">Triple Pixel</div>
+      <div class="tech-card-desc">Injected as the <em>very first script in &lt;html&gt;</em>, before &lt;head&gt; opens. Render-blocking risk.</div>
+      <span class="tech-status risk">Bad Placement</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Affiliates</div>
+      <div class="tech-card-name">ShopMy.us</div>
+      <div class="tech-card-desc">Click-tracking script deferred. Low performance risk.</div>
+      <span class="tech-status ok">OK</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Shipping Protection</div>
+      <div class="tech-card-name">Route</div>
+      <div class="tech-card-desc">Widget in cart with manual CSS override (<code>.route-div</code>). Inline style fix suggests integration friction.</div>
+      <span class="tech-status warn">CSS Fix Needed</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Page Builder</div>
+      <div class="tech-card-name">PageFly</div>
+      <div class="tech-card-desc">Used for select pages. CSS + JS snippets included globally — loads on pages that don't use it.</div>
+      <span class="tech-status warn">Global Load</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Product Data</div>
+      <div class="tech-card-name">Accentuate Fields</div>
+      <div class="tech-card-desc">Custom metafields for products and articles. Site has hard dependency on this paid app.</div>
+      <span class="tech-status warn">App Dependency</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Carousels</div>
+      <div class="tech-card-name">Swiper.js v11</div>
+      <div class="tech-card-desc">Loaded from jsDelivr CDN (external dependency). Should be bundled or loaded conditionally.</div>
+      <span class="tech-status warn">External CDN</span>
+    </div>
+    <div class="tech-card">
+      <div class="tech-card-cat">Typography</div>
+      <div class="tech-card-name">Le Jeune Deck</div>
+      <div class="tech-card-desc">28 font files (woff + woff2 for 14 weights). Only 2–3 weights likely used. Should be pruned.</div>
+      <span class="tech-status risk">28 Files</span>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ════════════════════════════════════════════════
+     SECTION 3: CODE REVIEW
+════════════════════════════════════════════════ -->
+<div class="chapter" id="codereview">
+  <div class="chapter-header">
+    <div class="chapter-icon">🔍</div>
+    <div>
+      <div class="chapter-title">Theme Code Review</div>
+      <div class="chapter-sub">High-level findings from the exported Shopify theme</div>
+    </div>
+  </div>
+
+  <div class="intro-box">
+    The theme is well-structured with a sensible section/snippet architecture. The use of Tailwind utility classes is consistent throughout. The main code-quality concerns are around <strong>performance</strong> (script placement, font loading), <strong>resilience</strong> (JS-only cart), and a few <strong>accessibility oversights</strong> baked into components.
+  </div>
+
+  <table class="code-table">
+    <thead>
+      <tr>
+        <th width="32%">Finding</th>
+        <th width="15%">File</th>
+        <th width="9%">Severity</th>
+        <th>Details &amp; Recommendation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Triple Pixel injected before &lt;head&gt;</strong></td>
+        <td><code>theme.liquid</code></td>
+        <td><span class="sev high">High</span></td>
+        <td>The Triple Pixel / Triple Whale tracking script is appended via <code>document.createElement('script')</code> as the absolute first element in <code>&lt;html&gt;</code>, before <code>&lt;head&gt;</code> opens. This is non-standard, can interfere with parser optimisation, and makes the script effectively render-blocking on cold loads. <strong>Move to deferred loading after DOMContentLoaded or use GTM.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>cart.liquid is a JS redirect — no fallback</strong></td>
+        <td><code>cart.liquid</code></td>
+        <td><span class="sev high">High</span></td>
+        <td>The entire file is <code>window.location.href = '/?viewcart=true'</code>. If JavaScript fails or Rebuy doesn't load, the cart is completely inaccessible. There is no server-rendered fallback. <strong>Add a Liquid-rendered cart as a progressive-enhancement fallback.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>28 font files loaded globally</strong></td>
+        <td><code>head__fonts.liquid</code></td>
+        <td><span class="sev high">High</span></td>
+        <td>Le Jeune Deck has 14 weights × 2 formats (woff + woff2) = 28 files registered as <code>@font-face</code>. The site likely only uses 2–4 weights. While browsers will only download what's needed, the font manifests still add DNS/parse overhead. <strong>Remove unused weight declarations; audit with DevTools Network tab to confirm which weights are actually downloaded.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>PageFly snippets load globally</strong></td>
+        <td><code>pagefly-main-css.liquid</code>, <code>pagefly-main-js.liquid</code></td>
+        <td><span class="sev med">Med</span></td>
+        <td>PageFly CSS and JS are included as snippets, meaning they may load on all pages even when PageFly isn't used. <strong>Conditionally include these snippets only on templates that use PageFly sections.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Swiper.js loaded from external CDN</strong></td>
+        <td><code>product_hero_swiper.liquid</code></td>
+        <td><span class="sev med">Med</span></td>
+        <td><code>https://cdn.jsdelivr.net/npm/swiper@11/...</code> is an external dependency. Any jsDelivr outage affects the PDP image carousel. <strong>Bundle Swiper into <code>vendors.js</code> or host locally via Shopify CDN.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Floating siren is an &lt;img&gt; with click handler</strong></td>
+        <td><code>theme.liquid</code></td>
+        <td><span class="sev med">Med</span></td>
+        <td><code>&lt;img @click="scrollToTop"&gt;</code> — clicking an image element is not keyboard-accessible and is announced as a decorative image to screen readers. <strong>Wrap in a <code>&lt;button&gt;</code> element with <code>aria-label="Back to top"</code>. Add <code>role="button"</code> and <code>tabindex="0"</code> as a minimum quick fix.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Hardcoded third-party IDs</strong></td>
+        <td><code>head__integration-scripts.liquid</code>, <code>theme.liquid</code></td>
+        <td><span class="sev med">Med</span></td>
+        <td>Google Ads ID (<code>AW-629262788</code>) and Rebuy widget ID (<code>186162</code>) are hardcoded in Liquid templates. These should be <strong>theme settings</strong> so they can be updated without a code deployment.</td>
+      </tr>
+      <tr>
+        <td><strong>Large inline SVG clip path definitions</strong></td>
+        <td><code>theme.liquid</code></td>
+        <td><span class="sev low">Low</span></td>
+        <td>A large <code>&lt;svg&gt;</code> block with 5 clip paths (scallop, circle, pill, hotdog, etc.) is inlined in the body on every page. This is a valid technique, but the hotdog path alone is ~400 characters of raw path data. <strong>Extract to an external SVG sprite file for caching benefits.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>No <code>prefers-reduced-motion</code> handling found</strong></td>
+        <td><code>base.css</code>, sections</td>
+        <td><span class="sev med">Med</span></td>
+        <td>The scrolling announcement banner and Atropos 3D tilt effects have no <code>@media (prefers-reduced-motion: reduce)</code> override. Users with vestibular disorders may be affected. <strong>Add a reduced-motion query to disable or replace all animations and carousels.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Typekit font loaded via render-blocking CSS import</strong></td>
+        <td><code>base.css</code></td>
+        <td><span class="sev low">Low</span></td>
+        <td><code>@import url(https://p.typekit.net/p.css...)</code> at the top of base.css creates a render-blocking request chain: base.css must download, then Typekit CSS must download, then fonts. <strong>Switch to a <code>&lt;link rel="preconnect"&gt;</code> + <code>&lt;link rel="stylesheet"&gt;</code> in the head, which allows parallel loading.</strong></td>
+      </tr>
+      <tr>
+        <td><strong>No Hotjar consent mechanism observed</strong></td>
+        <td><code>theme.liquid</code></td>
+        <td><span class="sev med">Med</span></td>
+        <td>Hotjar session recording is active. GDPR and CCPA require user consent before recording session data. No cookie consent banner was observed during the audit. <strong>Ensure a consent management platform (CMP) gates Hotjar initialisation.</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr>
+
+<!-- ════════════════════════════════════════════════
+     SECTION 4: HOMEPAGE
+════════════════════════════════════════════════ -->
+<div class="chapter" id="homepage">
+  <div class="chapter-header">
+    <div class="chapter-icon">🏠</div>
+    <div>
+      <div class="chapter-title">Homepage UX/UI Review</div>
+      <div class="chapter-sub">welcometowondervalley.com — desktop &amp; mobile</div>
+    </div>
+    <span class="chapter-count">10 issues</span>
+  </div>
+
+  <div class="intro-box">
+    The homepage is visually strong — warm orange palette, distinctive product photography, and a clear brand voice. The structural issues are primarily accessibility gaps and a few friction points that affect first-impression conversion. The biggest quick win is <strong>fixing the immediate popup</strong> and <strong>alt text on images</strong>.
+  </div>
+
+  <div class="callout good">
+    <strong>What's working:</strong> Distinct visual identity, clear category navigation (SHOP OLIVE OIL / HAIRCARE / etc.), strong social proof section (Vogue, Forbes, Marie Claire), and the "World of Wonder" editorial section communicates the brand story well. The subscription offering is clearly surfaced in the footer.
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p1">P1 — Critical</div>
+
+    <div class="issue p1">
+      <div class="issue-head">
+        <span class="issue-icon">🖼️</span>
+        <div>
+          <div class="issue-title">23 of 54 images are missing alt text</div>
+          <div class="issue-tags"><span class="tag">Homepage</span><span class="tag wcag">WCAG 1.1.1</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>43% of all images on the homepage have empty or absent <code>alt</code> attributes — including product images and category thumbnails that are also links. Screen reader users receive no information about nearly half of all visual content. A linked image with no alt text is read as "link, unlabelled" — completely useless for navigation.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add descriptive <code>alt</code> text to every product/content image. Use <code>alt=""</code> for purely decorative images. Note: in the product card snippet, <code>{{ product.title }}</code> is already used as alt — apply the same pattern globally.</div>
+      </div>
+    </div>
+
+    <div class="issue p1">
+      <div class="issue-head">
+        <span class="issue-icon">📑</span>
+        <div>
+          <div class="issue-title">No H1 exists on the homepage — heading hierarchy broken</div>
+          <div class="issue-tags"><span class="tag">Homepage</span><span class="tag wcag">WCAG 1.3.1</span><span class="tag">SEO</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The page's first heading is an <strong>H2</strong> ("Welcome to Wonder Valley"). The hero text "Fresh Pressed" is styled display text with no heading markup. The only H1 in the DOM is <em>"Gone but not forever…"</em> — part of a hidden cart empty-state overlay. Google uses H1 as a primary relevance signal; screen readers use it as the page's first navigation landmark.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add <code>&lt;h1&gt;</code> to the hero headline. Apply heading styles via CSS to preserve the visual design. Only one H1 per page.</div>
+      </div>
+    </div>
+
+    <div class="issue p1">
+      <div class="issue-head">
+        <span class="issue-icon">🏷️</span>
+        <div>
+          <div class="issue-title">Email inputs have no accessible label (placeholder-only)</div>
+          <div class="issue-tags"><span class="tag">Homepage</span><span class="tag wcag">WCAG 1.3.1</span><span class="tag wcag">WCAG 2.4.6</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>Both email inputs (popup and footer) have no <code>id</code>, no associated <code>&lt;label&gt;</code>, and no <code>aria-label</code>. Placeholder text vanishes the moment a user starts typing, leaving them without any field identification. Screen readers announce these as unlabelled fields.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add <code>aria-label="Email address"</code> to each input. Or wrap in a <code>&lt;label&gt;</code>. One-line fix per input.</div>
+      </div>
+    </div>
+
+    <div class="issue p1">
+      <div class="issue-head">
+        <span class="issue-icon">⌨️</span>
+        <div>
+          <div class="issue-title">No skip-navigation link — keyboard users must tab through 46 elements</div>
+          <div class="issue-tags"><span class="tag">Homepage</span><span class="tag wcag">WCAG 2.4.1</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>With 46 interactive elements on the homepage, keyboard-only users must tab through every navigation item, banner link, and widget before reaching any content. This is a Level A WCAG failure with no justification.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add as the first element in <code>theme.liquid</code>: <code>&lt;a href="#main-content" class="sr-only focus:not-sr-only"&gt;Skip to content&lt;/a&gt;</code>. Add <code>id="main-content"</code> to the <code>&lt;main&gt;</code> tag.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p2">P2 — High</div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">🚪</span>
+        <div>
+          <div class="issue-title">Email popup fires immediately on every page load</div>
+          <div class="issue-tags"><span class="tag">Homepage</span><span class="tag page">Collections</span><span class="tag">Conversion</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The Klaviyo 10%-off modal fires the moment any page loads — before the visitor has seen any content. This fires on the <strong>collection page as well</strong>, confirmed during testing. Immediate popups correlate with increased bounce rate, reduced conversion for cold traffic, and are penalised by Google's intrusive interstitials policy. The modal also partially obscures the navigation.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>In Klaviyo, set a delay of ≥30 seconds or 50% scroll depth. Suppress for returning visitors using a 30-day cookie. The 10% offer can also be surfaced more subtly in the footer and post-add-to-cart flow.</div>
+      </div>
+    </div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">🎨</span>
+        <div>
+          <div class="issue-title">Low contrast body text in the "World of Wonder" dark section</div>
+          <div class="issue-tags"><span class="tag">Homepage</span><span class="tag wcag">WCAG 1.4.3</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The paragraph copy in the dark olive-green section ("Welcome to a world where health is a priority…") renders light warm gray on a deep green background. The contrast ratio appears to fall below the 4.5:1 WCAG AA threshold for normal-weight body text. The large decorative heading ("World of Wonder") also uses low-opacity white.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Increase the text color lightness to achieve ≥4.5:1 for body copy (normal text) and ≥3:1 for the large display heading. Use <a href="https://webaim.org/resources/contrastchecker/" style="color:inherit">WebAIM Contrast Checker</a> to verify.</div>
+      </div>
+    </div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">🔄</span>
+        <div>
+          <div class="issue-title">Auto-scrolling announcement bar has no pause control</div>
+          <div class="issue-tags"><span class="tag">Homepage</span><span class="tag wcag">WCAG 2.2.2</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The top ticker scrolls continuously with no way to pause it. This can cause physical discomfort for users with vestibular disorders and is a WCAG 2.2.2 violation (any moving content lasting more than 5 seconds must be pausable). It also creates redundant tab stops from repeated "SHOP NOW" links.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add a pause/play toggle button to the banner. Apply <code>@media (prefers-reduced-motion: reduce) &#123; .banner &#123; animation: none; &#125; &#125;</code> as a minimum — this handles the most common use case automatically.</div>
+      </div>
+    </div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">🛒</span>
+        <div>
+          <div class="issue-title">Cart button has no accessible text label</div>
+          <div class="issue-tags"><span class="tag">Global</span><span class="tag wcag">WCAG 4.1.2</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The cart icon in the header is an unlabelled button — screen readers announce it as "button" with no context. The numeric badge ("0") is not announced as a cart count.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add <code>aria-label="Shopping cart, 0 items"</code> and update it dynamically as items are added: <code>aria-label=\`Shopping cart, $&#123;count&#125; items\`</code>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p3">P3 — Medium</div>
+
+    <div class="issue p3">
+      <div class="issue-head">
+        <span class="issue-icon">🔘</span>
+        <div>
+          <div class="issue-title">Three distinct button styles with no clear visual hierarchy</div>
+          <div class="issue-tags"><span class="tag">Homepage</span><span class="tag">Visual Consistency</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The page uses outlined pill buttons (hero), solid orange buttons (popup/sticky bar), and larger pill category CTAs — three visually similar but distinct styles with no clear primary/secondary/ghost hierarchy. New visitors cannot reliably predict which action is most important.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Define one primary button style (filled, highest weight), one secondary (outlined), and one ghost/text. Apply consistently. The solid orange/yellow ATC button on the PDP is the strongest — bring that system to the homepage.</div>
+      </div>
+    </div>
+
+    <div class="issue p3">
+      <div class="issue-head">
+        <span class="issue-icon">🧭</span>
+        <div>
+          <div class="issue-title">"Subscribe" nav link leads to a paid product, not a newsletter</div>
+          <div class="issue-tags"><span class="tag">Global Nav</span><span class="tag">Usability</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The top navigation "SUBSCRIBE" link routes to <code>/collections/subscribe-and-save</code> — a product subscription service. The footer also has a "Subscribe" email form. These two unrelated concepts share the same label, which will confuse first-time visitors expecting a newsletter sign-up.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Rename the nav item to "Subscribe &amp; Save" or "Auto-Refill" to distinguish it from email subscription. Reserve "Subscribe" for email/newsletter contexts.</div>
+      </div>
+    </div>
+
+    <div class="issue p3">
+      <div class="issue-head">
+        <span class="issue-icon">🏔️</span>
+        <div>
+          <div class="issue-title">Hero section has no brand context above the fold</div>
+          <div class="issue-tags"><span class="tag">Homepage</span><span class="tag">Conversion</span><span class="tag">SEO</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>A visitor landing from social media or search sees "Fresh Pressed" and a bottle of oil — but no subheadline explaining what Wonder Valley is. The brand story ("California grown & family owned…") only appears after scrolling past the entire category grid. Cold traffic has high abandonment risk without an immediate value proposition.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add a one-line subheadline in the hero: e.g., <em>"California Olive Oil &amp; Wellness — harvested &amp; made with care since 2014."</em> Zero design real estate cost, significant clarity gain.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ════════════════════════════════════════════════
+     SECTION 5: COLLECTIONS PAGE
+════════════════════════════════════════════════ -->
+<div class="chapter" id="collections">
+  <div class="chapter-header">
+    <div class="chapter-icon">🗂️</div>
+    <div>
+      <div class="chapter-title">Collections Page Review</div>
+      <div class="chapter-sub">/collections/all-products and category pages</div>
+    </div>
+    <span class="chapter-count">5 issues</span>
+  </div>
+
+  <div class="callout good">
+    <strong>What's working:</strong> The sticky category tab bar (Shop All / Olive Oil / Skincare / Haircare / Bath &amp; Body / Goods / Bundles) is a clean, intuitive navigation pattern. The product grid is visually consistent with high-quality imagery throughout. The active tab state is visible.
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p1">P1 — Critical</div>
+
+    <div class="issue p1">
+      <div class="issue-head">
+        <span class="issue-icon">🚪</span>
+        <div>
+          <div class="issue-title">Klaviyo popup fires on the collection page too — blocking the catalog</div>
+          <div class="issue-tags"><span class="tag page">Collections</span><span class="tag">Conversion</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The immediate popup was confirmed firing on <code>/collections/all-products</code> — meaning users who navigate directly to shop are immediately interrupted before seeing a single product. This is particularly damaging for mid-funnel traffic and PPC landing pages targeting the Shop All collection.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Apply the popup delay fix globally (see Homepage P2 issue). Additionally, suppress the popup entirely on <code>/collections/*</code> URLs for first-session visitors — these are high-intent users who should not be interrupted.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p2">P2 — High</div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">🔎</span>
+        <div>
+          <div class="issue-title">No filtering or sorting on the Shop All collection</div>
+          <div class="issue-tags"><span class="tag page">Collections</span><span class="tag">Usability</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The Shop All page loads all products in a flat grid with <strong>no filter or sort options</strong>. There is no way to sort by price, new arrivals, bestsellers, or availability. As the product range expands, this becomes a significant usability bottleneck — users must scan every item to find what they want. Filter/sort snippets (<code>collection__filter-panel.liquid</code>, <code>collection__sort.liquid</code>) exist in the theme but are not applied to this template.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Enable the existing <code>collection__filter-panel</code> and <code>collection__sort</code> snippets on the <code>collection.shop-all.json</code> template. Surface at minimum: sort by price (low→high), newest, and bestselling.</div>
+      </div>
+    </div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">🔢</span>
+        <div>
+          <div class="issue-title">No product count or results indicator shown</div>
+          <div class="issue-tags"><span class="tag page">Collections</span><span class="tag">Usability</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The collection page shows no product count ("Showing 24 products") and no visual cue indicating how many results exist. Users cannot gauge the size of the catalog or know if more products are available beyond the viewport. The paginate limit is set to 50 products.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add a count label below the collection title: <code>&#123;&#123; paginate.items &#125;&#125; products</code>. This is a one-liner in <code>main-collection.liquid</code>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p3">P3 — Medium</div>
+
+    <div class="issue p3">
+      <div class="issue-head">
+        <span class="issue-icon">🃏</span>
+        <div>
+          <div class="issue-title">Product cards have duplicate links — image and title both link to the same page</div>
+          <div class="issue-tags"><span class="tag page">Collections</span><span class="tag wcag">WCAG 2.4.4</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The <code>product__card.liquid</code> wraps the image in a link, but the product title is also rendered as separate text within the same anchor. Depending on how the final markup resolves, there may be two consecutive tab stops pointing to the same product URL. Screen readers announce redundant links and keyboard users must tab through duplicates.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Confirm the card renders as a single <code>&lt;a&gt;</code> wrapping both image and title. The current code appears to do this, but verify no secondary link elements are rendered elsewhere in the card.</div>
+      </div>
+    </div>
+
+    <div class="issue p3">
+      <div class="issue-head">
+        <span class="issue-icon">📱</span>
+        <div>
+          <div class="issue-title">Category tab bar overflows on narrow mobile screens without clear affordance</div>
+          <div class="issue-tags"><span class="tag page">Collections</span><span class="tag">Mobile</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The sticky category tabs (7 items) overflow horizontally on small screens. While technically scrollable, there is no visual shadow or fade edge to indicate that more tabs exist beyond the viewport. Users on 320–375px-wide devices may miss the "Bundles" and "Goods" categories entirely.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add a right-side fade gradient (<code>::after</code> pseudo-element with a gradient overlay) on the tab container when overflow is active. This is a pure CSS fix that signals scrollability without cluttering the UI.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ════════════════════════════════════════════════
+     SECTION 6: PRODUCT DETAIL PAGE
+════════════════════════════════════════════════ -->
+<div class="chapter" id="pdp">
+  <div class="chapter-header">
+    <div class="chapter-icon">📦</div>
+    <div>
+      <div class="chapter-title">Product Detail Page (PDP) Review</div>
+      <div class="chapter-sub">Reviewed on /products/olive-oil — representative of all product pages</div>
+    </div>
+    <span class="chapter-count">8 issues</span>
+  </div>
+
+  <div class="callout good">
+    <strong>What's working:</strong> The sticky breadcrumb + "Add to Cart" bar at the top is excellent UX — the primary CTA is always accessible without scrolling. The subscription toggle (One-Time vs Subscribe &amp; Save) is clear and prominently positioned. The Highlights section with benefit callouts is a strong conversion element. Star ratings from Okendo are surfaced immediately below the product title.
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p2">P2 — High</div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">📖</span>
+        <div>
+          <div class="issue-title">Product description is truncated behind a "Read More" — key information hidden</div>
+          <div class="issue-tags"><span class="tag page">PDP</span><span class="tag">Conversion</span><span class="tag">SEO</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The product description is cut off mid-paragraph after approximately 4 lines, requiring a "Read More" click to reveal the full content. For SEO, truncated descriptions reduce the indexable body copy. For conversion, users who don't click "Read More" miss key selling points (polyphenols, harvest details, use cases). Users on mobile are especially unlikely to expand collapsed content.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Show the full description by default, or at minimum show 6–8 lines before truncating. If space is a concern, consider moving secondary content (storage tips, certifications) to the accordion "Details" section instead of the primary description.</div>
+      </div>
+    </div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">📐</span>
+        <div>
+          <div class="issue-title">Floating widget overlaps "Add to Cart" and content on PDP scroll</div>
+          <div class="issue-tags"><span class="tag page">PDP</span><span class="tag">Mobile</span><span class="tag">Usability</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The fixed goddess siren widget (bottom-right) visibly overlaps product images and body text at certain scroll positions on the PDP. It sits at z-index 200 and its position is hardcoded via Tailwind's <code>right-8 bottom-8</code>. On mobile, this conflicts with the sticky ATC bar region and can obscure price or button text.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Increase the bottom offset on pages with a sticky ATC bar: e.g., <code>bottom-24</code> on product templates. Alternatively, hide the widget on mobile (<code>hidden md:block</code> is already applied but verify the ATC bar doesn't still conflict at ≥768px breakpoint).</div>
+      </div>
+    </div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">🖼️</span>
+        <div>
+          <div class="issue-title">Thumbnail gallery is desktop-only — mobile uses Swiper carousel with no thumbnail nav</div>
+          <div class="issue-tags"><span class="tag page">PDP</span><span class="tag">Mobile</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>On desktop, the PDP shows a vertical thumbnail rail on the left allowing quick image selection. On mobile (confirmed via Swiper snippet code), this becomes a swipe-only carousel. Mobile users cannot jump directly to specific product images (e.g. ingredient close-up, lifestyle shot) — they must swipe sequentially. For products with 5–6 images this creates unnecessary friction.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add dot-navigation or small horizontal thumbnail strip below the mobile carousel to allow direct image selection. This is a standard mobile PDP pattern that significantly reduces time-to-detail.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p3">P3 — Medium</div>
+
+    <div class="issue p3">
+      <div class="issue-head">
+        <span class="issue-icon">🔢</span>
+        <div>
+          <div class="issue-title">Quantity selector +/− buttons may be too small for touch targets</div>
+          <div class="issue-tags"><span class="tag page">PDP</span><span class="tag">Mobile</span><span class="tag wcag">WCAG 2.5.8</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The quantity increment/decrement buttons rendered from <code>product__quantity-selector.liquid</code> use SVG minus/plus icons. Touch targets should be a minimum of 24×24px (WCAG 2.2 criterion 2.5.8) and ideally 44×44px per Apple HIG. If the visual icon is smaller than the touch target, accidental taps and missed interactions occur frequently on mobile.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Ensure the button's clickable area is at least 44×44px using padding or <code>min-width</code>/<code>min-height</code>. The visual icon can remain smaller — the touch area just needs to be larger.</div>
+      </div>
+    </div>
+
+    <div class="issue p3">
+      <div class="issue-head">
+        <span class="issue-icon">🌟</span>
+        <div>
+          <div class="issue-title">Review count link doesn't anchor to the reviews section</div>
+          <div class="issue-tags"><span class="tag page">PDP</span><span class="tag">Usability</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The "72 Reviews" star rating below the product title is a common pattern for linking directly to the reviews section on the page. On Wonder Valley, clicking the star rating does not scroll to the Okendo reviews widget — the link appears to be either non-functional or pointing to the page URL without a fragment anchor. This is a missed conversion opportunity: review detail is the #1 read content after product title and price.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add <code>href="#okendo-reviews"</code> (or the appropriate Okendo anchor ID) to the review count link. Add <code>id="okendo-reviews"</code> to the reviews section wrapper.</div>
+      </div>
+    </div>
+
+    <div class="issue p3">
+      <div class="issue-head">
+        <span class="issue-icon">📋</span>
+        <div>
+          <div class="issue-title">Accordion sections (Details, Flavor &amp; Benefits) have no visible focus style</div>
+          <div class="issue-tags"><span class="tag page">PDP</span><span class="tag wcag">WCAG 2.4.7</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The collapsible accordion elements appear to suppress browser default focus outlines. Keyboard users tabbing to "Details" or "Flavor &amp; Benefits" may receive no visual indication of which element is focused. WCAG 2.4.7 requires a visible focus indicator for all interactive elements.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>In base.css, add a global <code>:focus-visible &#123; outline: 2px solid currentColor; outline-offset: 2px; &#125;</code> rule. This preserves default browser behaviour for keyboard users while not affecting mouse users.</div>
+      </div>
+    </div>
+
+    <div class="issue p3">
+      <div class="issue-head">
+        <span class="issue-icon">📦</span>
+        <div>
+          <div class="issue-title">No "Add to Wishlist" or "Save for Later" functionality on PDP</div>
+          <div class="issue-tags"><span class="tag page">PDP</span><span class="tag">Conversion</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>There is no wishlist, favourites, or save-for-later option on the PDP. For a product range at $34–$85 per item, a portion of visitors will be considering a purchase but not ready to commit immediately. Without a save mechanism, this intent is lost entirely on navigation away.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Integrate a wishlist app (e.g. Wishlist Plus, Growave) or build a custom Shopify favourites feature using customer metafields. Surface a heart icon near the ATC button. This is a medium-effort integration with measurable return-visit lift.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p4">P4 — Low</div>
+
+    <div class="issue p4">
+      <div class="issue-head">
+        <span class="issue-icon">🔗</span>
+        <div>
+          <div class="issue-title">Breadcrumb shows only "ALL &gt; OLIVE OIL" — loses collection context when navigating from a sub-collection</div>
+          <div class="issue-tags"><span class="tag page">PDP</span><span class="tag">Navigation</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The breadcrumb in the sticky bar always shows <code>ALL &gt; [PRODUCT TITLE]</code> regardless of which collection the user navigated from. A user who entered via <code>/collections/skincare</code> and lands on a product would expect <code>Skincare &gt; Oil Cleanser</code> — but sees <code>ALL &gt; Oil Cleanser</code>. The code does include a collection context check (<code>if collection.handle != 'all-products'</code>) but it only applies when the collection is explicitly passed in the URL.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Persist the referring collection handle in the URL (e.g. <code>/products/olive-oil?collection=skincare</code>) and use it in the breadcrumb Liquid logic. This is already partially scaffolded in the PDP template.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ════════════════════════════════════════════════
+     SECTION 7: CART
+════════════════════════════════════════════════ -->
+<div class="chapter" id="cart">
+  <div class="chapter-header">
+    <div class="chapter-icon">🛒</div>
+    <div>
+      <div class="chapter-title">Cart Experience Review</div>
+      <div class="chapter-sub">Rebuy SmartCart flyout + Route shipping protection</div>
+    </div>
+    <span class="chapter-count">4 issues</span>
+  </div>
+
+  <div class="callout info">
+    <strong>Context:</strong> The native Shopify cart (<code>cart.liquid</code>) is entirely replaced by Rebuy SmartCart, a JavaScript-driven flyout drawer. Rebuy adds upsell/cross-sell recommendations, a free-shipping progress bar, and the Route shipping protection toggle. The cart template includes a proper <code>role="dialog"</code>, <code>aria-modal="true"</code>, and <code>aria-labelledby</code> — which is a good accessibility foundation.
+  </div>
+
+  <div class="callout good">
+    <strong>What's working:</strong> The flyout cart pattern keeps users on the page. The free-shipping progress bar is a proven micro-conversion tool. Route shipping protection is surfaced clearly. The close button uses proper button semantics with <code>aria-label="Close Cart"</code>.
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p1">P1 — Critical</div>
+
+    <div class="issue p1">
+      <div class="issue-head">
+        <span class="issue-icon">💥</span>
+        <div>
+          <div class="issue-title">Cart is entirely JS-dependent — breaks completely if Rebuy fails to load</div>
+          <div class="issue-tags"><span class="tag">Cart</span><span class="tag">Resilience</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p><code>cart.liquid</code> contains only one line: <code>window.location.href = '/?viewcart=true'</code>. If the Rebuy script fails to load (ad blocker, script error, CDN issue, slow connection), clicking the cart icon redirects the user to the homepage with a query parameter — and the cart still doesn't open. There is no fallback, no error state, and no Liquid-rendered cart. This is a complete checkout blocker for any user whose Rebuy script doesn't execute.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add a server-rendered Shopify cart as a fallback inside <code>cart.liquid</code>. Load it only when the Rebuy cart is not detected (<code>if window.Rebuy === undefined</code>). This ensures zero-JS users can still complete a purchase.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p2">P2 — High</div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">💳</span>
+        <div>
+          <div class="issue-title">No express checkout (Shop Pay / Apple Pay) in the cart drawer</div>
+          <div class="issue-tags"><span class="tag">Cart</span><span class="tag">Conversion</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The Rebuy SmartCart shows only a standard "Checkout" button. There are no accelerated checkout buttons (Shop Pay, Apple Pay, Google Pay) in the cart drawer. These reduce friction dramatically for returning customers — Shop Pay in particular is proven to increase conversion by 18% over standard checkout (Shopify data). Shopify supports dynamic checkout buttons in cart drawers via <code>payment_button</code> tags or Rebuy's dynamic checkout setting.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Enable accelerated checkout buttons in Rebuy's cart template settings, or add Shopify's dynamic checkout button below the primary CTA. Prioritise Shop Pay and Apple Pay as these cover the majority of mobile shoppers.</div>
+      </div>
+    </div>
+
+    <div class="issue p2">
+      <div class="issue-head">
+        <span class="issue-icon">🔒</span>
+        <div>
+          <div class="issue-title">No trust signals (security badge, accepted payments) in or near the cart</div>
+          <div class="issue-tags"><span class="tag">Cart</span><span class="tag">Conversion</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>The cart drawer contains no trust-building elements — no payment method icons, no "Secure Checkout" badge, no return policy summary. For a $34–$85 average order value, checkout hesitation is a significant factor. Trust signals at the cart stage are a low-effort, high-impact conversion lever.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Add below the checkout button: accepted payment icons (Visa, MC, Amex, PayPal, Shop Pay), a short "Free returns &amp; secure checkout" line, and a lock icon. These can be added directly to the Rebuy cart template in the Shopify admin.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priority-block">
+    <div class="priority-label p4">P4 — Low</div>
+
+    <div class="issue p4">
+      <div class="issue-head">
+        <span class="issue-icon">📐</span>
+        <div>
+          <div class="issue-title">Route shipping protection widget requires manual CSS override</div>
+          <div class="issue-tags"><span class="tag">Cart</span><span class="tag">Code Quality</span></div>
+        </div>
+      </div>
+      <div class="issue-body">
+        <p>A hardcoded <code>.route-div</code> CSS block with <code>!important</code> overrides is present in <code>theme.liquid</code> to position the Route widget. The use of <code>!important</code> and manual pixel overrides signals integration friction — the widget's default styles are conflicting with the theme and being patched rather than fixed at the source.</p>
+        <div class="rec"><div class="rec-lbl">Fix</div>Review Route's integration documentation for its cart template customisation options. Replace the <code>!important</code> patch with a proper CSS specificity solution, or use Route's supported theming API if available.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ════════════════════════════════════════════════
+     SECTION 8: MASTER ISSUE TABLE
+════════════════════════════════════════════════ -->
+<div class="chapter" id="summary">
+  <div class="chapter-header">
+    <div class="chapter-icon">📋</div>
+    <div>
+      <div class="chapter-title">All Issues — Quick Reference</div>
+      <div class="chapter-sub">Complete prioritised list across all pages and categories</div>
+    </div>
+    <span class="chapter-count">32 total</span>
+  </div>
+
+  <table class="master-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Issue</th>
+        <th>Area</th>
+        <th>Category</th>
+        <th>Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- P1 -->
+      <tr><td>1</td><td>23/54 images missing alt text</td><td>Homepage</td><td>Accessibility</td><td><span class="dot p1"></span>P1</td></tr>
+      <tr><td>2</td><td>No H1 heading on the homepage</td><td>Homepage</td><td>Accessibility · SEO</td><td><span class="dot p1"></span>P1</td></tr>
+      <tr><td>3</td><td>Email inputs have no accessible label</td><td>Homepage · Global</td><td>Accessibility</td><td><span class="dot p1"></span>P1</td></tr>
+      <tr><td>4</td><td>No skip-navigation link</td><td>Global</td><td>Accessibility</td><td><span class="dot p1"></span>P1</td></tr>
+      <tr><td>5</td><td>Klaviyo popup fires on collection pages too</td><td>Collections</td><td>Conversion</td><td><span class="dot p1"></span>P1</td></tr>
+      <tr><td>6</td><td>Cart is entirely JS-dependent — no fallback</td><td>Cart</td><td>Resilience</td><td><span class="dot p1"></span>P1</td></tr>
+      <tr><td>7</td><td>Triple Pixel injected before &lt;head&gt; opens</td><td>Code / Theme</td><td>Performance</td><td><span class="dot p1"></span>P1</td></tr>
+      <!-- P2 -->
+      <tr><td>8</td><td>Email popup fires immediately on page load</td><td>Homepage</td><td>Conversion · UX</td><td><span class="dot p2"></span>P2</td></tr>
+      <tr><td>9</td><td>Low contrast text in dark green section</td><td>Homepage</td><td>Accessibility</td><td><span class="dot p2"></span>P2</td></tr>
+      <tr><td>10</td><td>Announcement bar has no pause control</td><td>Global</td><td>Accessibility</td><td><span class="dot p2"></span>P2</td></tr>
+      <tr><td>11</td><td>Cart icon has no accessible label</td><td>Global Nav</td><td>Accessibility</td><td><span class="dot p2"></span>P2</td></tr>
+      <tr><td>12</td><td>No filtering or sorting on Shop All collection</td><td>Collections</td><td>Usability</td><td><span class="dot p2"></span>P2</td></tr>
+      <tr><td>13</td><td>No product count shown on collection page</td><td>Collections</td><td>Usability</td><td><span class="dot p2"></span>P2</td></tr>
+      <tr><td>14</td><td>Product description truncated behind "Read More"</td><td>PDP</td><td>Conversion · SEO</td><td><span class="dot p2"></span>P2</td></tr>
+      <tr><td>15</td><td>Floating widget overlaps ATC and content on PDP</td><td>PDP</td><td>Usability · Mobile</td><td><span class="dot p2"></span>P2</td></tr>
+      <tr><td>16</td><td>Mobile PDP uses swipe-only carousel — no thumbnail nav</td><td>PDP</td><td>Mobile · UX</td><td><span class="dot p2"></span>P2</td></tr>
+      <tr><td>17</td><td>No express checkout in cart drawer</td><td>Cart</td><td>Conversion</td><td><span class="dot p2"></span>P2</td></tr>
+      <!-- P3 -->
+      <tr><td>18</td><td>Inconsistent button styles — no clear visual hierarchy</td><td>Homepage</td><td>Visual Design</td><td><span class="dot p3"></span>P3</td></tr>
+      <tr><td>19</td><td>"Subscribe" nav link leads to product, not newsletter</td><td>Global Nav</td><td>Usability</td><td><span class="dot p3"></span>P3</td></tr>
+      <tr><td>20</td><td>Hero has no brand context / subheadline above the fold</td><td>Homepage</td><td>Conversion · SEO</td><td><span class="dot p3"></span>P3</td></tr>
+      <tr><td>21</td><td>Category tabs overflow on mobile without scroll affordance</td><td>Collections</td><td>Mobile · UX</td><td><span class="dot p3"></span>P3</td></tr>
+      <tr><td>22</td><td>Product card duplicate link concern (image + title)</td><td>Collections</td><td>Accessibility</td><td><span class="dot p3"></span>P3</td></tr>
+      <tr><td>23</td><td>Quantity selector touch targets may be too small</td><td>PDP</td><td>Mobile · Accessibility</td><td><span class="dot p3"></span>P3</td></tr>
+      <tr><td>24</td><td>Review count link doesn't anchor to reviews section</td><td>PDP</td><td>Usability · Conversion</td><td><span class="dot p3"></span>P3</td></tr>
+      <tr><td>25</td><td>Accordion sections lack visible focus style</td><td>PDP</td><td>Accessibility</td><td><span class="dot p3"></span>P3</td></tr>
+      <tr><td>26</td><td>No wishlist / save-for-later on PDP</td><td>PDP</td><td>Conversion</td><td><span class="dot p3"></span>P3</td></tr>
+      <tr><td>27</td><td>No trust signals in or near the cart</td><td>Cart</td><td>Conversion</td><td><span class="dot p3"></span>P3</td></tr>
+      <!-- P4 -->
+      <tr><td>28</td><td>Domain name doesn't match brand identity</td><td>Global</td><td>SEO · Brand</td><td><span class="dot p4"></span>P4</td></tr>
+      <tr><td>29</td><td>External links open in new tab without warning</td><td>Global</td><td>Accessibility</td><td><span class="dot p4"></span>P4</td></tr>
+      <tr><td>30</td><td>Footer missing Privacy Policy link</td><td>Footer</td><td>Legal · Trust</td><td><span class="dot p4"></span>P4</td></tr>
+      <tr><td>31</td><td>Breadcrumb loses collection context on PDP</td><td>PDP</td><td>Navigation</td><td><span class="dot p4"></span>P4</td></tr>
+      <tr><td>32</td><td>Route widget requires !important CSS override</td><td>Cart · Code</td><td>Code Quality</td><td><span class="dot p4"></span>P4</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ── VISUAL COMPARISONS SECTION ── -->
+<div class="section" id="visuals">
+  <div class="section-header">
+    <div class="section-icon">🖼️</div>
+    <div>
+      <div class="section-title">UX Visual Comparisons</div>
+      <div class="section-sub">Before &amp; after mockups for the 5 highest-impact UX issues</div>
+    </div>
+  </div>
+
+  <p style="color:var(--fav-mid);margin-bottom:32px;line-height:1.7">The following panels illustrate the current state of key UX pain points and the proposed improvements. Each comparison maps to a specific issue in the audit above.</p>
+
+  <!-- VISUAL COMPARISON STYLES -->
+  <style>
+    .vc-pair { margin-bottom: 56px; }
+    .vc-label { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fav-navy); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--fav-border); display: flex; align-items: center; gap: 10px; }
+    .vc-label .issue-ref { background: var(--fav-navy); color: #fff; padding: 3px 10px; border-radius: 4px; font-size: 11px; }
+    .vc-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .vc-panel { border-radius: 10px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
+    .vc-panel-label { padding: 10px 16px; font-size: 12px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+    .vc-panel-label.before { background: #FEF0EE; color: #C0392B; border-bottom: 1px solid #F0B8B2; }
+    .vc-panel-label.after  { background: #EEF9F3; color: #1A7A46; border-bottom: 1px solid #9ADCBA; }
+    .vc-frame { width: 100%; overflow: hidden; }
+    .vc-frame > div { transform-origin: top left; }
+
+    /* ── mockup CSS (scoped inside .vc-frame) ── */
+    * { box-sizing: border-box; }
+    #popup-before { width: 1200px; height: 700px; position: relative; background: #E8831A; overflow: hidden; }
+    #popup-before .site-bg { position: absolute; inset: 0; background: linear-gradient(135deg,#E8831A 50%,#cc6a10 100%); opacity: 0.4; }
+    #popup-before .modal { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 680px; background: #3d4d30; border-radius: 4px; overflow: hidden; display: flex; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    #popup-before .modal-left { flex: 1; padding: 48px 40px; color: #fff; }
+    #popup-before .modal-left h2 { font-size: 42px; line-height: 1.1; margin-bottom: 16px; font-style: italic; }
+    #popup-before .modal-right { width: 240px; background: #c8a060; }
+    #popup-before input { width: 100%; padding: 12px 16px; margin-bottom: 10px; border: none; border-radius: 3px; font-size: 15px; }
+    #popup-before .btn { width: 100%; padding: 14px; background: #E8831A; border: none; color: #fff; font-size: 13px; letter-spacing: 2px; cursor: pointer; border-radius: 3px; font-weight: 700; }
+    #popup-before .close { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; cursor: pointer; }
+    #popup-before .issue-badge { position: absolute; top: 16px; left: 16px; background: #C0392B; color: #fff; padding: 6px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+    #popup-before .nav { position: absolute; top: 0; left: 0; right: 0; height: 56px; background: rgba(255,255,255,0.95); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; letter-spacing: 2px; }
+    #popup-before .issue-arrows { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; color: #fff; font-size: 13px; font-weight: 600; }
+
+    #popup-after { width: 1200px; height: 700px; position: relative; background: linear-gradient(135deg,#E8831A,#cc6a10); overflow: hidden; }
+    #popup-after .nav { position: absolute; top: 0; left: 0; right: 0; height: 56px; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; letter-spacing: 2px; z-index: 10; }
+    #popup-after .page-content { position: absolute; top: 56px; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; }
+    #popup-after .hero-text { text-align: center; color: rgba(255,255,255,0.3); font-size: 72px; font-weight: 800; }
+    #popup-after .slide-in { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 420px; background: #fff; border-radius: 12px 12px 0 0; padding: 24px 28px 28px; box-shadow: 0 -8px 40px rgba(0,0,0,0.15); }
+    #popup-after .slide-in h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; color: #1a1a1a; }
+    #popup-after .slide-in p { font-size: 13px; color: #666; margin-bottom: 16px; }
+    #popup-after .slide-in input { width: 100%; padding: 11px 14px; border: 1.5px solid #ddd; border-radius: 6px; font-size: 14px; margin-bottom: 10px; }
+    #popup-after .slide-in .btn { width: 100%; padding: 13px; background: #E8831A; border: none; color: #fff; font-size: 13px; letter-spacing: 1.5px; cursor: pointer; border-radius: 6px; font-weight: 700; }
+    #popup-after .slide-in .dismiss { text-align: center; font-size: 11px; color: #999; margin-top: 10px; text-decoration: underline; cursor: pointer; }
+    #popup-after .timer-note { position: absolute; top: 72px; right: 20px; background: rgba(0,0,0,0.6); color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 11px; }
+    #popup-after .good-badge { position: absolute; top: 16px; left: 16px; background: #27AE60; color: #fff; padding: 6px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+
+    #hero-before { width: 1200px; height: 680px; position: relative; overflow: hidden; background: #E8831A; }
+    #hero-before .img { position: absolute; left: 0; top: 0; width: 55%; height: 100%; background: radial-gradient(ellipse at 40% 50%, #d4782a, #8a4a10); display: flex; align-items: center; justify-content: center; font-size: 80px; }
+    #hero-before .copy { position: absolute; right: 0; top: 0; width: 45%; height: 100%; background: #E8831A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+    #hero-before .copy h1 { font-size: 72px; font-weight: 300; font-style: italic; color: rgba(30,20,5,0.7); letter-spacing: -1px; }
+    #hero-before .copy .cta { padding: 16px 36px; border: 2px solid rgba(30,20,5,0.6); border-radius: 40px; background: rgba(245,220,150,0.6); font-size: 13px; letter-spacing: 3px; font-weight: 700; }
+    #hero-before .annotation { position: absolute; top: 20px; left: 56%; right: 0; text-align: center; }
+    #hero-before .annotation span { background: #C0392B; color: #fff; padding: 6px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+    #hero-before .annotation2 { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; }
+    #hero-before .annotation2 span { background: rgba(0,0,0,0.6); color: #fff; padding: 8px 16px; border-radius: 4px; font-size: 12px; }
+
+    #hero-after { width: 1200px; height: 680px; position: relative; overflow: hidden; background: #E8831A; }
+    #hero-after .img { position: absolute; left: 0; top: 0; width: 55%; height: 100%; background: radial-gradient(ellipse at 40% 50%, #d4782a, #8a4a10); display: flex; align-items: center; justify-content: center; font-size: 80px; }
+    #hero-after .copy { position: absolute; right: 0; top: 0; width: 45%; height: 100%; background: #E8831A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    #hero-after .copy .label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(30,20,5,0.5); }
+    #hero-after .copy h1 { font-size: 72px; font-weight: 300; font-style: italic; color: rgba(30,20,5,0.7); letter-spacing: -1px; line-height: 1; }
+    #hero-after .copy .sub { font-size: 16px; color: rgba(30,20,5,0.65); text-align: center; max-width: 320px; line-height: 1.5; }
+    #hero-after .copy .cta { padding: 16px 36px; border: 2px solid rgba(30,20,5,0.6); border-radius: 40px; background: rgba(245,220,150,0.6); font-size: 13px; letter-spacing: 3px; font-weight: 700; margin-top: 8px; }
+    #hero-after .badge { position: absolute; top: 16px; left: 16px; background: #27AE60; color: #fff; padding: 6px 14px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+    #hero-after .arrow { position: absolute; right: 16px; bottom: 24px; color: rgba(30,20,5,0.4); font-size: 13px; font-style: italic; }
+
+    #coll-before { width: 1200px; height: 680px; background: #F5F0E8; }
+    #coll-before .tabs { padding: 24px 40px; display: flex; gap: 10px; align-items: center; justify-content: center; border-bottom: 1px solid #ddd; position: relative; }
+    #coll-before .tab { padding: 10px 22px; border: 1.5px solid #ccc; border-radius: 40px; font-size: 13px; cursor: pointer; }
+    #coll-before .tab.active { background: #E8831A; border-color: #E8831A; color: #fff; font-weight: 700; }
+    #coll-before .no-filter { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); display: flex; gap: 10px; }
+    #coll-before .no-filter span { font-size: 12px; color: #bbb; font-style: italic; }
+    #coll-before .title { text-align: center; padding: 28px; font-size: 40px; font-style: italic; font-weight: 400; }
+    #coll-before .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 0 40px; }
+    #coll-before .item { text-align: center; }
+    #coll-before .item .img-box { height: 180px; background: #e8e0d0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 40px; margin-bottom: 10px; }
+    #coll-before .item .name { font-size: 14px; font-weight: 700; }
+    #coll-before .item .price { font-size: 13px; color: #666; }
+    #coll-before .badge { display: inline-block; background: #C0392B; color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 1px; margin: 12px 40px; }
+
+    #coll-after { width: 1200px; height: 680px; background: #F5F0E8; }
+    #coll-after .topbar { padding: 20px 40px; display: flex; gap: 10px; align-items: center; justify-content: space-between; border-bottom: 1px solid #ddd; }
+    #coll-after .tabs2 { display: flex; gap: 10px; }
+    #coll-after .tab2 { padding: 9px 20px; border: 1.5px solid #ccc; border-radius: 40px; font-size: 13px; cursor: pointer; }
+    #coll-after .tab2.active { background: #E8831A; border-color: #E8831A; color: #fff; font-weight: 700; }
+    #coll-after .filter-sort { display: flex; gap: 10px; }
+    #coll-after .filter-btn { padding: 9px 20px; border: 1.5px solid #333; border-radius: 40px; font-size: 13px; cursor: pointer; font-weight: 600; display: flex; gap: 6px; align-items: center; }
+    #coll-after .sort-btn { padding: 9px 20px; border: 1.5px solid #333; border-radius: 40px; font-size: 13px; cursor: pointer; font-weight: 600; }
+    #coll-after .title-row { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px 12px; }
+    #coll-after .title-row h1 { font-size: 36px; font-style: italic; font-weight: 400; }
+    #coll-after .title-row .count { font-size: 13px; color: #888; }
+    #coll-after .grid2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 40px; }
+    #coll-after .item2 { text-align: center; }
+    #coll-after .item2 .img-box { height: 180px; background: #e8e0d0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 40px; margin-bottom: 10px; }
+    #coll-after .item2 .name { font-size: 14px; font-weight: 700; }
+    #coll-after .item2 .price { font-size: 13px; color: #666; }
+    #coll-after .badge2 { display: inline-block; background: #27AE60; color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 1px; margin: 0 40px 12px; }
+
+    #pdp-before { width: 1200px; height: 700px; background: #F5F0E8; display: flex; flex-direction: column; }
+    #pdp-before .pdp-inner { display: flex; flex: 1; padding: 24px 40px; gap: 40px; }
+    #pdp-before .pdp-img { width: 440px; background: #e8e0d0; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+    #pdp-before .pdp-right { flex: 1; }
+    #pdp-before .pdp-right h1 { font-size: 40px; font-weight: 400; font-style: italic; margin-bottom: 4px; }
+    #pdp-before .pdp-right .price { font-size: 28px; font-weight: 700; color: #333; margin-bottom: 12px; float: right; margin-top: -46px; }
+    #pdp-before .stars { color: #E8831A; font-size: 14px; margin-bottom: 20px; }
+    #pdp-before .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    #pdp-before .opt { padding: 14px 20px; border: 1.5px solid #ccc; border-radius: 6px; display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 1px; }
+    #pdp-before .opt.active { border-color: #333; border-width: 2px; }
+    #pdp-before .atc { width: 100%; padding: 18px; background: #E8C94A; border: none; border-radius: 40px; font-size: 13px; letter-spacing: 2px; font-weight: 700; margin-bottom: 20px; cursor: pointer; }
+    #pdp-before .desc { font-size: 14px; color: #555; line-height: 1.7; position: relative; }
+    #pdp-before .desc-truncate { overflow: hidden; max-height: 80px; }
+    #pdp-before .desc-fade { position: absolute; bottom: 0; left: 0; right: 0; height: 50px; background: linear-gradient(transparent, #F5F0E8); display: flex; align-items: flex-end; justify-content: flex-start; }
+    #pdp-before .read-more { font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer; color: #333; }
+    #pdp-before .issue-badge { position: absolute; bottom: -28px; left: 0; background: #C0392B; color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+
+    #pdp-after { width: 1200px; height: 700px; background: #F5F0E8; display: flex; flex-direction: column; }
+    #pdp-after .pdp-inner { display: flex; flex: 1; padding: 24px 40px; gap: 40px; }
+    #pdp-after .pdp-img { width: 440px; background: #e8e0d0; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+    #pdp-after .pdp-right { flex: 1; overflow-y: auto; }
+    #pdp-after .pdp-right h1 { font-size: 40px; font-weight: 400; font-style: italic; margin-bottom: 4px; }
+    #pdp-after .pdp-right .price { font-size: 28px; font-weight: 700; color: #333; float: right; margin-top: -46px; }
+    #pdp-after .stars { color: #E8831A; font-size: 14px; margin-bottom: 20px; }
+    #pdp-after .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    #pdp-after .opt { padding: 14px 20px; border: 1.5px solid #ccc; border-radius: 6px; display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 1px; }
+    #pdp-after .opt.active { border-color: #333; border-width: 2px; }
+    #pdp-after .atc { width: 100%; padding: 18px; background: #E8C94A; border: none; border-radius: 40px; font-size: 13px; letter-spacing: 2px; font-weight: 700; margin-bottom: 20px; cursor: pointer; }
+    #pdp-after .desc { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 12px; }
+    #pdp-after .desc-extra { font-size: 14px; color: #555; line-height: 1.7; border-top: 1px solid #e0d8cc; padding-top: 12px; }
+    #pdp-after .good-badge { display: inline-block; background: #27AE60; color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-top: 8px; }
+
+    #cart-before { width: 1200px; height: 700px; background: #F5F0E8; display: flex; }
+    #cart-before .site { flex: 1; background: #e8e0d0; display: flex; align-items: center; justify-content: center; color: #888; font-size: 18px; letter-spacing: 2px; }
+    #cart-before .cart-panel { width: 420px; background: #fff; border-left: 1px solid #e0d8cc; display: flex; flex-direction: column; }
+    #cart-before .cart-header { padding: 20px 24px; border-bottom: 1px solid #e0d8cc; font-size: 15px; font-weight: 800; letter-spacing: 1px; display: flex; justify-content: space-between; align-items: center; }
+    #cart-before .cart-items { flex: 1; padding: 20px 24px; }
+    #cart-before .cart-item { display: flex; gap: 14px; margin-bottom: 20px; }
+    #cart-before .item-img { width: 60px; height: 60px; background: #e8e0d0; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    #cart-before .item-info h4 { font-size: 14px; font-weight: 700; }
+    #cart-before .item-info p { font-size: 12px; color: #888; }
+    #cart-before .cart-footer { padding: 20px 24px; border-top: 1px solid #e0d8cc; }
+    #cart-before .subtotal { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+    #cart-before .checkout-btn { width: 100%; padding: 16px; background: #E8C94A; border: none; border-radius: 40px; font-size: 13px; letter-spacing: 2px; font-weight: 700; cursor: pointer; }
+    #cart-before .issue-badge { display: block; text-align: center; margin-top: 12px; }
+    #cart-before .issue-badge span { background: #C0392B; color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+
+    #cart-after { width: 1200px; height: 700px; background: #F5F0E8; display: flex; }
+    #cart-after .site { flex: 1; background: #e8e0d0; display: flex; align-items: center; justify-content: center; color: #888; font-size: 18px; letter-spacing: 2px; }
+    #cart-after .cart-panel { width: 420px; background: #fff; border-left: 1px solid #e0d8cc; display: flex; flex-direction: column; }
+    #cart-after .cart-header { padding: 20px 24px; border-bottom: 1px solid #e0d8cc; font-size: 15px; font-weight: 800; letter-spacing: 1px; display: flex; justify-content: space-between; align-items: center; }
+    #cart-after .cart-items { flex: 1; padding: 20px 24px; overflow: auto; }
+    #cart-after .cart-item { display: flex; gap: 14px; margin-bottom: 20px; }
+    #cart-after .item-img { width: 60px; height: 60px; background: #e8e0d0; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    #cart-after .item-info h4 { font-size: 14px; font-weight: 700; }
+    #cart-after .item-info p { font-size: 12px; color: #888; }
+    #cart-after .cart-footer { padding: 16px 24px; border-top: 1px solid #e0d8cc; }
+    #cart-after .subtotal { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+    #cart-after .express { display: flex; gap: 8px; margin-bottom: 12px; }
+    #cart-after .express-btn { flex: 1; padding: 13px 8px; border-radius: 8px; border: none; font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    #cart-after .express-btn.shoppay { background: #5433EB; color: #fff; }
+    #cart-after .express-btn.applepay { background: #000; color: #fff; }
+    #cart-after .checkout-btn { width: 100%; padding: 14px; background: #E8C94A; border: none; border-radius: 40px; font-size: 13px; letter-spacing: 2px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+    #cart-after .trust { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 0; border-top: 1px solid #f0ebe0; margin-top: 6px; }
+    #cart-after .trust span { font-size: 11px; color: #888; display: flex; align-items: center; gap: 4px; }
+    #cart-after .trust .lock { font-size: 13px; }
+    #cart-after .payment-icons { display: flex; gap: 6px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+    #cart-after .pay-icon { padding: 3px 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 10px; color: #555; background: #f9f9f9; font-weight: 700; }
+    #cart-after .good-badge { display: block; text-align: center; margin-top: 8px; }
+    #cart-after .good-badge span { background: #27AE60; color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+  </style>
+
+  <!-- SCALE HELPER: each mockup is 1200px wide, we scale to fit within the report column -->
+  <script>
+    function scaleFrame(wrapper) {
+      const inner = wrapper.querySelector('.vc-inner');
+      if (!inner) return;
+      const nativeW = 1200;
+      const availW = wrapper.clientWidth;
+      const scale = availW / nativeW;
+      inner.style.transform = 'scale(' + scale + ')';
+      inner.style.width = nativeW + 'px';
+      wrapper.style.height = (inner.offsetHeight * scale) + 'px';
+    }
+    function scaleAll() {
+      document.querySelectorAll('.vc-frame').forEach(scaleFrame);
+    }
+    window.addEventListener('load', scaleAll);
+    window.addEventListener('resize', scaleAll);
+  </script>
+
+  <!-- ── MOCKUP 1: Popup timing ── -->
+  <div class="vc-pair">
+    <div class="vc-label"><span class="issue-ref">UX-H1 · P1</span> Email popup fires immediately on page load</div>
+    <div class="vc-panels">
+      <div class="vc-panel">
+        <div class="vc-panel-label before">❌ CURRENT STATE — fires 0–2s after landing</div>
+        <div class="vc-frame" id="frame-popup-before">
+          <div class="vc-inner" id="popup-before">
+            <div class="nav">WONDER VALLEY</div>
+            <div class="site-bg"></div>
+            <span class="issue-badge">❌ CURRENT — Fires immediately on load</span>
+            <div class="modal">
+              <div class="modal-left">
+                <div style="font-size:13px;letter-spacing:2px;margin-bottom:12px;opacity:0.7">WONDER VALLEY</div>
+                <h2>Sign Up For 10% OFF Your First Order!</h2>
+                <p style="font-size:13px;margin-bottom:20px;opacity:0.8">Join us in Wonder Valley and receive <strong>10% OFF</strong> your first order plus playlists, recipes, skincare tips &amp; more.</p>
+                <input type="text" placeholder="Name" style="background:#fff;">
+                <input type="email" placeholder="Email" style="background:#fff;">
+                <button class="btn">SIGN ME UP</button>
+              </div>
+              <div class="modal-right" style="background:linear-gradient(180deg,#c8a060,#a07838);display:flex;align-items:center;justify-content:center;font-size:60px;">🧴</div>
+              <div class="close">✕</div>
+            </div>
+            <div class="issue-arrows">⚠️ Zero content seen · User hasn't engaged · Blocks navigation</div>
+          </div>
+        </div>
+      </div>
+      <div class="vc-panel">
+        <div class="vc-panel-label after">✅ IMPROVED — slides in after 30s or 50% scroll</div>
+        <div class="vc-frame" id="frame-popup-after">
+          <div class="vc-inner" id="popup-after">
+            <div class="nav">WONDER VALLEY</div>
+            <span class="good-badge" style="position:absolute;top:16px;left:16px;background:#27AE60;color:#fff;padding:6px 14px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:1px;z-index:20">✅ IMPROVED — Slides in after 30s or 50% scroll</span>
+            <div class="page-content"><div class="hero-text">Fresh Pressed 🍊</div></div>
+            <div class="slide-in">
+              <h3>Get 10% Off Your First Order</h3>
+              <p>Plus playlists, recipes &amp; skincare tips from Wonder Valley.</p>
+              <input type="text" placeholder="Name">
+              <input type="email" placeholder="Email address">
+              <button class="btn">SIGN ME UP</button>
+              <div class="dismiss">No thanks, I'll pay full price</div>
+            </div>
+            <div class="timer-note">⏱ Triggered after 30s · Suppressed on /collections/* · Cookie: 30 days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MOCKUP 2: Hero H1 ── -->
+  <div class="vc-pair">
+    <div class="vc-label"><span class="issue-ref">UX-H2 · P2 / C1 · P1</span> Hero missing H1 tag and brand subheadline</div>
+    <div class="vc-panels">
+      <div class="vc-panel">
+        <div class="vc-panel-label before">❌ CURRENT STATE — no H1, no context</div>
+        <div class="vc-frame" id="frame-hero-before">
+          <div class="vc-inner" id="hero-before">
+            <div class="img">🫒</div>
+            <div class="copy">
+              <h1>Fresh Pressed</h1>
+              <div class="cta">SHOP NOW</div>
+            </div>
+            <div class="annotation"><span>❌ No H1 tag · No subheadline · Visitor has no context</span></div>
+            <div class="annotation2"><span>Who is Wonder Valley? What do they sell? Why should I stay?</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="vc-panel">
+        <div class="vc-panel-label after">✅ IMPROVED — H1 tag + brand subheadline added</div>
+        <div class="vc-frame" id="frame-hero-after">
+          <div class="vc-inner" id="hero-after">
+            <div class="img">🫒</div>
+            <div class="copy">
+              <div class="label">California · Family Owned · Since 2014</div>
+              <h1 style="font-size:60px">Fresh<br>Pressed</h1>
+              <div class="sub">California olive oil &amp; wellness products — cold-pressed on our family farm in Joshua Tree.</div>
+              <div class="cta">SHOP NOW</div>
+            </div>
+            <div class="badge">✅ H1 tag + subheadline added</div>
+            <div class="arrow">Context is clear above the fold →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MOCKUP 3: Collection filter ── -->
+  <div class="vc-pair">
+    <div class="vc-label"><span class="issue-ref">UX-C1 · P1</span> No filter or sort controls on Shop All collection</div>
+    <div class="vc-panels">
+      <div class="vc-panel">
+        <div class="vc-panel-label before">❌ CURRENT STATE — 50 products, no filter, no sort</div>
+        <div class="vc-frame" id="frame-coll-before">
+          <div class="vc-inner" id="coll-before">
+            <div class="tabs">
+              <div class="tab active">Shop All</div>
+              <div class="tab">Olive Oil</div>
+              <div class="tab">Skincare</div>
+              <div class="tab">Haircare</div>
+              <div class="tab">Bath &amp; Body</div>
+              <div class="tab">Goods</div>
+              <div class="no-filter"><span>No filter available</span><span>No sort available</span></div>
+            </div>
+            <div class="badge">❌ No filter / sort · No product count</div>
+            <div class="title">Shop All</div>
+            <div class="grid">
+              <div class="item"><div class="img-box">🫒</div><div class="name">Olive Oil</div><div class="price">$38</div></div>
+              <div class="item"><div class="img-box">🧴</div><div class="name">Oil Cleanser</div><div class="price">$65</div></div>
+              <div class="item"><div class="img-box">🧼</div><div class="name">Body Oil</div><div class="price">$85</div></div>
+              <div class="item"><div class="img-box">💆</div><div class="name">Face Oil</div><div class="price">$85</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vc-panel">
+        <div class="vc-panel-label after">✅ IMPROVED — filter + sort enabled, product count shown</div>
+        <div class="vc-frame" id="frame-coll-after">
+          <div class="vc-inner" id="coll-after">
+            <div class="topbar">
+              <div class="tabs2">
+                <div class="tab2 active">Shop All</div>
+                <div class="tab2">Olive Oil</div>
+                <div class="tab2">Skincare</div>
+                <div class="tab2">Haircare</div>
+                <div class="tab2">Bath &amp; Body</div>
+              </div>
+              <div class="filter-sort">
+                <div class="filter-btn">⊞ Filter <span style="background:#E8831A;color:#fff;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:10px">2</span></div>
+                <div class="sort-btn">↕ Sort: Best Selling</div>
+              </div>
+            </div>
+            <div class="badge2">✅ Filter + sort enabled · Product count shown</div>
+            <div class="title-row"><h1>Shop All</h1><div class="count">24 products</div></div>
+            <div class="grid2">
+              <div class="item2"><div class="img-box">🫒</div><div class="name">Olive Oil</div><div class="price">$38</div></div>
+              <div class="item2"><div class="img-box">🧴</div><div class="name">Oil Cleanser</div><div class="price">$65</div></div>
+              <div class="item2"><div class="img-box">🧼</div><div class="name">Body Oil</div><div class="price">$85</div></div>
+              <div class="item2"><div class="img-box">💆</div><div class="name">Face Oil</div><div class="price">$85</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MOCKUP 4: PDP description ── -->
+  <div class="vc-pair">
+    <div class="vc-label"><span class="issue-ref">UX-P1 · P1</span> Product description hidden behind Read More</div>
+    <div class="vc-panels">
+      <div class="vc-panel">
+        <div class="vc-panel-label before">❌ CURRENT STATE — description truncated at 80px</div>
+        <div class="vc-frame" id="frame-pdp-before">
+          <div class="vc-inner" id="pdp-before">
+            <div style="background:#fff;padding:10px 40px;border-bottom:1px solid #e0d8cc;display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:2px;">
+              <span>ALL › OLIVE OIL</span><button style="padding:10px 20px;background:#E8C94A;border:none;font-size:11px;letter-spacing:2px;font-weight:700;cursor:pointer">ADD TO CART</button>
+            </div>
+            <div class="pdp-inner">
+              <div class="pdp-img">🫒</div>
+              <div class="pdp-right">
+                <h1>Olive Oil</h1>
+                <div class="price">$38</div>
+                <div class="stars">★★★★★ (5.0) 72 Reviews</div>
+                <div class="options">
+                  <div class="opt active">ONE-TIME PURCHASE <span>$38</span></div>
+                  <div class="opt">SUBSCRIBE &amp; SAVE <span style="margin-right:8px;background:#e8e0d0;padding:2px 8px;border-radius:3px;font-size:11px">10% off</span> $34.20</div>
+                </div>
+                <button class="atc">ADD TO CART</button>
+                <div class="desc" style="position:relative">
+                  <div class="desc-truncate">Wonder Valley Olive Oil is a cook's best friend. Cold-pressed California extra virgin olive oil with a smooth, verdant flavor...</div>
+                  <div class="desc-fade"><div class="read-more">Read More</div></div>
+                  <div class="issue-badge">❌ Truncated · Misses key benefits &amp; trust signals</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vc-panel">
+        <div class="vc-panel-label after">✅ IMPROVED — full description visible, review link anchored</div>
+        <div class="vc-frame" id="frame-pdp-after">
+          <div class="vc-inner" id="pdp-after">
+            <div style="background:#fff;padding:10px 40px;border-bottom:1px solid #e0d8cc;display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:2px;">
+              <span>ALL › OLIVE OIL</span><button style="padding:10px 20px;background:#E8C94A;border:none;font-size:11px;letter-spacing:2px;font-weight:700;cursor:pointer">ADD TO CART</button>
+            </div>
+            <div class="pdp-inner">
+              <div class="pdp-img">🫒</div>
+              <div class="pdp-right">
+                <h1>Olive Oil</h1>
+                <div class="price">$38</div>
+                <div class="stars">★★★★★ <a href="#reviews" style="color:inherit">(5.0) 72 Reviews ↓</a></div>
+                <div class="options">
+                  <div class="opt active">ONE-TIME PURCHASE <span>$38</span></div>
+                  <div class="opt">SUBSCRIBE &amp; SAVE <span style="margin-right:8px;background:#e8e0d0;padding:2px 8px;border-radius:3px;font-size:11px">10% off</span> $34.20</div>
+                </div>
+                <button class="atc">ADD TO CART</button>
+                <div class="desc">Wonder Valley Olive Oil is a cook's best friend. Cold-pressed California extra virgin olive oil with a smooth, verdant flavor. Certified by the COOC. High in polyphenols — powerful antioxidants associated with cardiovascular health.</div>
+                <div class="desc-extra">Store away from light and heat. Best within 24 months of harvest. Perfect for cooking, drizzling, and skin care.</div>
+                <div class="good-badge">✅ Full description visible · Review link anchored to #reviews</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MOCKUP 5: Cart trust signals ── -->
+  <div class="vc-pair">
+    <div class="vc-label"><span class="issue-ref">UX-CT1 · P1</span> Cart has no express checkout or trust signals</div>
+    <div class="vc-panels">
+      <div class="vc-panel">
+        <div class="vc-panel-label before">❌ CURRENT STATE — checkout button only, no trust</div>
+        <div class="vc-frame" id="frame-cart-before">
+          <div class="vc-inner" id="cart-before">
+            <div class="site">← Product Page</div>
+            <div class="cart-panel">
+              <div class="cart-header"><span>YOUR CART</span><span style="cursor:pointer;opacity:0.5">✕</span></div>
+              <div class="cart-items">
+                <div class="cart-item"><div class="item-img">🫒</div><div class="item-info"><h4>Olive Oil</h4><p>One-Time Purchase · $38</p></div></div>
+                <div class="cart-item"><div class="item-img">🧴</div><div class="item-info"><h4>Oil Cleanser</h4><p>One-Time Purchase · $65</p></div></div>
+              </div>
+              <div class="cart-footer">
+                <div class="subtotal"><span>Subtotal</span><span>$103.00</span></div>
+                <button class="checkout-btn">CHECKOUT</button>
+                <div class="issue-badge"><span>❌ No express checkout · No trust signals · No payment icons</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vc-panel">
+        <div class="vc-panel-label after">✅ IMPROVED — Shop Pay, Apple Pay + trust signals</div>
+        <div class="vc-frame" id="frame-cart-after">
+          <div class="vc-inner" id="cart-after">
+            <div class="site">← Product Page</div>
+            <div class="cart-panel">
+              <div class="cart-header"><span>YOUR CART</span><span style="cursor:pointer;opacity:0.5">✕</span></div>
+              <div class="cart-items">
+                <div class="cart-item"><div class="item-img">🫒</div><div class="item-info"><h4>Olive Oil</h4><p>One-Time Purchase · $38</p></div></div>
+                <div class="cart-item"><div class="item-img">🧴</div><div class="item-info"><h4>Oil Cleanser</h4><p>One-Time Purchase · $65</p></div></div>
+              </div>
+              <div class="cart-footer">
+                <div class="subtotal"><span>Subtotal</span><span>$103.00</span></div>
+                <div class="express">
+                  <button class="express-btn shoppay">⚡ Shop Pay</button>
+                  <button class="express-btn applepay"> Apple Pay</button>
+                </div>
+                <button class="checkout-btn">CHECKOUT</button>
+                <div class="trust">
+                  <span><span class="lock">🔒</span> Secure Checkout</span>
+                  <span>· Free Returns</span>
+                  <span>· Ships 2–3 days</span>
+                </div>
+                <div class="payment-icons">
+                  <div class="pay-icon">VISA</div><div class="pay-icon">MC</div>
+                  <div class="pay-icon">AMEX</div><div class="pay-icon">PayPal</div>
+                  <div class="pay-icon">Shop Pay</div>
+                </div>
+                <div class="good-badge"><span>✅ Express checkout + trust signals added</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- ── END VISUAL COMPARISONS ── -->
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="fav-logo">
+      <span class="fav-logo-text" style="font-size:18px">FAV<span>SOLUTION</span></span>
+      <div class="fav-logo-dot"></div>
+    </div>
+    <div class="footer-info">
+      Full-Store Audit · Wonder Valley · March 2026<br>
+      Prepared by <a href="https://favsolution.com">FAV Solution</a> — Shopify Plus Partner &amp; E-Commerce Experts
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
